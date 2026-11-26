@@ -10,18 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!--
-  GOOGLE ADS: cole aqui a tag global do Google (gtag.js) da conta do Dr. Luciano.
-  Troque AW-XXXXXXXXXX pelo ID da conta.
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-XXXXXXXXXX');
-  </script>
--->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PTXV76W9');</script>
+<!-- End Google Tag Manager -->
 
 <style>
   :root{
@@ -182,6 +177,10 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTXV76W9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="top">
   <div class="wrap">
@@ -440,17 +439,15 @@
     labels.forEach(function(l){ l.querySelector('input').addEventListener('change', update); });
   })();
 
-  // Rastreio dos cliques no WhatsApp (Google Ads)
-  // 1) Descomente a tag no <head> e coloque o ID da conta.
-  // 2) Troque AW-XXXXXXXXXX/YYYYYYYYYYYY pelo ID e rótulo da conversão "Clique no WhatsApp".
+  // Rastreio dos cliques no WhatsApp, via GTM (GTM-PTXV76W9)
+  // No GTM, crie um acionador "Evento personalizado" com o nome whatsapp_click
+  // e ligue nele a tag de conversão do Google Ads.
+  // A variável de camada de dados "posicao" diz qual botão foi clicado.
   document.querySelectorAll('a.wpp').forEach(function(a){
     a.addEventListener('click', function(){
       try{
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({event:'whatsapp_click', posicao:a.getAttribute('data-pos')});
-        if(typeof gtag === 'function'){
-          gtag('event','conversion',{'send_to':'AW-XXXXXXXXXX/YYYYYYYYYYYY'});
-        }
       }catch(e){}
     });
   });
